@@ -3,6 +3,9 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Keep the copyright year current between site builds.
+  $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
   // Sections fade up, and progress bars fill, when scrolled into view.
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {

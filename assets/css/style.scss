@@ -304,7 +304,7 @@ a.post-box__image:hover img { transform: scale(1.03); }
 .site-footer__funder p { margin: 12px 0 0; line-height: 1.2; }
 .site-footer a:not(.accent) { color: inherit; }
 .site-footer a:hover, .site-footer a:hover span { color: var(--primary); }
-.footer-links { display: grid; grid: repeat(2, auto) / auto-flow 1fr; gap: 20px 0; }
+.footer-links { display: grid; grid: repeat(3, auto) / auto-flow auto; justify-content: space-between; gap: 20px 16px; }
 .footer-links a { display: inline-flex; align-items: center; gap: 10px; }
 .footer-links .chevron { width: 7px; transition: transform var(--ease); }
 .footer-links a:hover .chevron { transform: translateX(3px); }

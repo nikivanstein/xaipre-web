@@ -22,6 +22,7 @@ bundle exec jekyll serve
 | Team members | `_team/name.md` (`order` sets the position) |
 | Work package progress | `_data/work_packages.yml` |
 | Menu | `_data/navigation.yml` |
+| External links in the footer | `_data/external_links.yml` |
 | Contact details, newsletter | `_config.yml` |
 | Home page text | `index.html` |
 
