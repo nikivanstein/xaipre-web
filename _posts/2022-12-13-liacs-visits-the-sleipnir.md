@@ -5,13 +5,13 @@ categories: [XAI]
 image_name: sleipnir-deck
 image_alt: The deck of the Sleipnir with its red superstructure and cranes
 ---
-As computer science researchers at Liacs, we are always looking for ways to apply our knowledge and skills to real-world problems. That’s why we were excited to have the opportunity to visit the Sleipnir vessel in the Rotterdam harbour as part of our XAIPre project.
+As computer science researchers at LIACS, we are always looking for ways to apply our knowledge and skills to real-world problems. That’s why we were excited to have the opportunity to visit the Sleipnir vessel in the Rotterdam harbour as part of our XAIPre project.
 
 The Sleipnir is the world’s largest submergeable crane vessel, and it was a truly impressive sight to behold. We were given a tour of the vessel’s engine room, pump rooms, control room, helipad, crane systems, and most importantly, the thrusters.
 
 <div class="gallery gallery--4">
 {% include figure.html name="sleipnir-helipad" alt="View over the vessel from the helipad" caption="Sight from Helipad" sizes="(max-width: 767px) 45vw, 200px" %}
-{% include figure.html name="sleipnir-control-room" alt="Screens and consoles in the control room" caption="Controll room" sizes="(max-width: 767px) 45vw, 200px" %}
+{% include figure.html name="sleipnir-control-room" alt="Screens and consoles in the control room" caption="Control room" sizes="(max-width: 767px) 45vw, 200px" %}
 {% include figure.html name="sleipnir-pump-systems" alt="Visitors in orange suits next to blue pumps" caption="Pump systems" sizes="(max-width: 767px) 45vw, 200px" %}
 {% include figure.html name="sleipnir-inside-crane" alt="Machinery inside the crane" caption="Inside the crane" sizes="(max-width: 767px) 45vw, 200px" %}
 </div>
