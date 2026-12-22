@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{%- assign cat = page.categories | first -%}
+{%- assign cat_url = cat | downcase | prepend: "/category/" | append: "/" -%}
+{% include title-bar.html title=page.title parent=cat parent_url=cat_url %}
+<div class="container with-sidebar">
+  <article class="post-box post-box--full">
+    {%- if page.image_name %}
+    <div class="post-box__image">{% include img.html name=page.image_name alt=page.image_alt sizes="(max-width: 1024px) 90vw, 840px" eager=true %}</div>
+    {%- endif %}
+    {% include post-meta.html post=page %}
+    <div class="prose">{{ content }}</div>
+  </article>
+  {% include sidebar.html %}
+</div>

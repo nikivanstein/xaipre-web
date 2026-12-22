@@ -1,0 +1,13 @@
+{%- assign p = include.post -%}
+<article class="post-box">
+  {%- if p.image_name %}
+  <a class="post-box__image" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include img.html name=p.image_name alt="" sizes="(max-width: 1024px) 90vw, 840px" %}</a>
+  {%- endif %}
+  {% include post-meta.html post=p %}
+  <h2 class="caps"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+  <p>{{ p.summary | default: p.content | strip_html | truncatewords: 50, " […]" }}</p>
+  {%- if p.tags.size > 0 %}
+  <p class="tag-list">Tags : {% for t in p.tags %}<a class="tag" href="{{ '/tag/' | append: t | replace: ' ', '-' | downcase | append: '/' | relative_url }}">{{ t }}</a>{% endfor %}</p>
+  {%- endif %}
+  <a class="more" href="{{ p.url | relative_url }}" aria-label="Read more: {{ p.title | escape }}">Read More {% include chevron.html %}</a>
+</article>

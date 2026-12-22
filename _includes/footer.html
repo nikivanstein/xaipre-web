@@ -1,0 +1,49 @@
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__funder">
+      {% include img.html name="nwo" alt="NWO, Dutch Research Council" %}
+      <p>XAIPre (with project number 19455) of the research programme Smart Industry 2020 is (partly) financed by the Dutch Research Council (NWO).</p>
+    </div>
+    <div>
+      <h2 class="site-footer__title">Useful Links</h2>
+      <ul class="footer-links">
+        {%- for item in site.data.navigation %}
+        <li><a href="{{ item.url | relative_url }}">{% include chevron.html %}{{ item.title }}</a></li>
+        {%- endfor %}
+      </ul>
+      <h2 class="site-footer__title site-footer__title--contact">Contact</h2>
+      <ul class="footer-contact">
+        <li>{{ site.contact.address }}</li>
+        <li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
+        <li><a class="accent" href="https://{{ site.contact.website }}">{{ site.contact.website }}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="site-footer__title">Latest News</h2>
+      <ul class="footer-news">
+        {%- for post in site.posts limit: 2 %}
+        <li>
+          {%- if post.image_name %}<a class="footer-news__thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include img.html name=post.image_name alt="" sizes="100px" %}</a>{% endif %}
+          <a class="footer-news__text" href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time><span class="caps">{{ post.title }}</span></a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2 class="site-footer__title">Subscribe</h2>
+      <p class="site-footer__subscribe">Stay up to date and subscribe to our newsletter.</p>
+      {%- if site.newsletter_action and site.newsletter_action != "" %}
+      <form class="subscribe" action="{{ site.newsletter_action }}" method="post">
+        <input type="email" name="EMAIL" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+      {%- else %}
+      <form class="subscribe" action="mailto:{{ site.contact.email }}">
+        <input type="hidden" name="subject" value="Subscribe to the XAIPre newsletter">
+        <input type="email" name="body" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+      {%- endif %}
+        <button type="submit" aria-label="Subscribe">{% include chevron.html %}</button>
+      </form>
+    </div>
+  </div>
+  <div class="container site-footer__copy">© 2022 XAIPre All Rights Reserved.</div>
+</footer>
+<a class="to-top" href="#top" aria-label="Back to top"><svg width="14" height="8" viewBox="0 0 14 8" fill="none" aria-hidden="true"><path d="M.976 6.95 7 .9l6.025 6.05" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>

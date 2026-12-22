@@ -1,0 +1,12 @@
+<div class="title-bar">
+  <h1 class="caps">{{ include.title }}</h1>
+  <nav aria-label="Breadcrumb">
+    <ol>
+      <li><a href="{{ '/' | relative_url }}">Home</a></li>
+      {%- if include.parent %}
+      <li>{% include chevron.html %}<a href="{{ include.parent_url | relative_url }}">{{ include.parent }}</a></li>
+      {%- endif %}
+      <li aria-current="page">{% include chevron.html %}{{ include.crumb | default: include.title }}</li>
+    </ol>
+  </nav>
+</div>
