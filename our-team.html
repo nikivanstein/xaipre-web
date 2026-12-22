@@ -1,0 +1,20 @@
+---
+title: Our Team
+permalink: /our-team/
+---
+<div class="container team-grid">
+  {%- assign members = site.team | sort: "order" %}
+  {%- for m in members %}
+  {%- assign bio = m.content | strip_html | strip %}
+  <article class="team-card" data-reveal>
+    <div class="team-card__photo">{% include img.html name=m.photo alt=m.title %}{% include social.html member=m %}</div>
+    <div class="team-card__body">
+      <h2 class="caps"><a href="{{ m.url | relative_url }}">{{ m.title }}</a></h2>
+      {%- if bio != "" %}
+      <p>{{ bio | truncatewords: 55, " […]" }}</p>
+      {%- endif %}
+      <p class="role">{{ m.role }}</p>
+    </div>
+  </article>
+  {%- endfor %}
+</div>

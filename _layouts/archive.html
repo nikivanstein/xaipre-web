@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{% include title-bar.html title=page.title %}
+<div class="container with-sidebar">
+  <div>
+    {%- for post in site.posts %}
+    {%- if page.category and post.categories contains page.category or page.tag and post.tags contains page.tag %}
+    {% include post-card.html post=post %}
+    {%- endif %}
+    {%- endfor %}
+  </div>
+  {% include sidebar.html %}
+</div>

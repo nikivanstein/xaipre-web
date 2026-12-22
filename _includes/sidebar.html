@@ -1,0 +1,30 @@
+<aside class="sidebar" aria-label="Sidebar">
+  <section class="widget">
+    <h2>Search</h2>
+    <form class="search-box" action="{{ '/search/' | relative_url }}" role="search">
+      <input type="search" name="s" aria-label="Search" required>
+      <button type="submit" aria-label="Search">{% include search-icon.html %}</button>
+    </form>
+  </section>
+  <section class="widget">
+    <h2>Recent Posts</h2>
+    <ul>
+      {%- for post in site.posts limit: 5 %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  <section class="widget widget--categories">
+    <h2>Categories</h2>
+    <ul>
+      {%- assign archives = site.pages | where: "layout", "archive" | sort: "title" %}
+      {%- for a in archives %}{% if a.category %}
+      <li><a href="{{ a.url | relative_url }}">{{ a.title }}</a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </section>
+  <section class="widget">
+    <h2>Tags</h2>
+    <p class="tag-list">{% for a in archives %}{% if a.tag %}<a class="tag" href="{{ a.url | relative_url }}">{{ a.title }}</a>{% endif %}{% endfor %}</p>
+  </section>
+</aside>

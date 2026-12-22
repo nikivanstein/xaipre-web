@@ -1,0 +1,13 @@
+---
+title: Search
+permalink: /search/
+sitemap: false
+---
+<div class="container with-sidebar">
+  <div>
+    <p id="search-status" role="status">Enter a search term to find news and team members.</p>
+    <div id="search-results" data-index="{{ '/search.json' | relative_url }}"></div>
+    <noscript><p>Searching needs JavaScript. You can also browse all <a href="{{ '/blog/' | relative_url }}">news</a>.</p></noscript>
+  </div>
+  {% include sidebar.html %}
+</div>

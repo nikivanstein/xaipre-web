@@ -1,0 +1,18 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#001159">
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.seen)document.documentElement.classList.add('seen');sessionStorage.seen=1}catch(e){}</script>
+  {%- if page.preload_image %}{% assign i = site.data.images[page.preload_image] %}
+  <link rel="preload" as="image" fetchpriority="high" imagesizes="{{ page.preload_sizes | default: '100vw' }}" imagesrcset="{% for w in i.widths %}{{ '/assets/img/' | append: page.preload_image | append: '-' | append: w | append: '.webp' | relative_url }} {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}">
+  {%- endif %}
+  <link rel="preload" href="{{ '/assets/fonts/inter.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/roboto.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <link rel="icon" href="{{ '/assets/icons/icon-32.png' | relative_url }}" sizes="32x32">
+  <link rel="icon" href="{{ '/assets/icons/icon-192.png' | relative_url }}" sizes="192x192">
+  <link rel="apple-touch-icon" href="{{ '/assets/icons/icon-180.png' | relative_url }}">
+  {% feed_meta %}
+  {% seo %}
+</head>

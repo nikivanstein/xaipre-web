@@ -1,0 +1,5 @@
+<ul class="post-meta">
+  <li class="post-meta__author">By : {{ include.post.author | default: site.author }}</li>
+  <li><time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%B %-d, %Y" }}</time></li>
+  <li>{% for c in include.post.categories %}<a href="{{ '/category/' | append: c | downcase | append: '/' | relative_url }}">{{ c }}</a>{% endfor %}</li>
+</ul>

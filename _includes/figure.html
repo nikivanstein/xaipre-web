@@ -1,0 +1,2 @@
+{%- assign i = site.data.images[include.name] -%}
+<figure><a href="{{ '/assets/img/' | append: include.name | append: '-' | append: i.w | append: '.webp' | relative_url }}" data-lightbox>{% include img.html name=include.name alt=include.alt sizes=include.sizes %}</a>{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}</figure>

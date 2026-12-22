@@ -1,0 +1,9 @@
+{%- comment -%}
+Responsive image. Parameters: name (key in _data/images.yml), alt, sizes, class,
+eager (set for images visible on load).
+{%- endcomment -%}
+{%- assign i = site.data.images[include.name] -%}
+<img src="{{ '/assets/img/' | append: include.name | append: '-' | append: i.w | append: '.webp' | relative_url }}"
+{%- if i.widths.size > 1 %} srcset="{% for w in i.widths %}{{ '/assets/img/' | append: include.name | append: '-' | append: w | append: '.webp' | relative_url }} {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" sizes="{{ include.sizes | default: '100vw' }}"{% endif %} width="{{ i.w }}" height="{{ i.h }}" alt="{{ include.alt | escape }}"
+{%- if include.class %} class="{{ include.class }}"{% endif %}
+{%- if include.eager %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>

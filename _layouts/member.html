@@ -1,0 +1,12 @@
+---
+layout: default
+---
+{% include title-bar.html title=page.title parent="Team Member" parent_url="/our-team/" %}
+<div class="container member">
+  {% include img.html name=page.photo alt=page.title eager=true %}
+  <div class="prose">
+    <p class="role">{{ page.role }}</p>
+    {{ content }}
+    {% include social.html member=page %}
+  </div>
+</div>

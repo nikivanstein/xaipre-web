@@ -1,0 +1,36 @@
+<header class="site-header" id="top">
+  <div class="site-header__bar">
+    <a class="logo" href="{{ '/' | relative_url }}">{% include img.html name="logo" alt="XAIPre home" eager=true %}</a>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        {%- for item in site.data.navigation %}
+        <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}><span>{{ item.title }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <div class="site-header__tools">
+      <button class="icon-button" type="button" data-open="search" aria-label="Search">{% include search-icon.html %}</button>
+      <button class="burger" type="button" data-open="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<dialog class="overlay overlay--menu" id="menu" aria-label="Menu">
+  <div class="overlay__bar">
+    <a class="logo" href="{{ '/' | relative_url }}">{% include img.html name="logo" alt="XAIPre home" %}</a>
+    <button class="close" type="button" data-close aria-label="Close menu">&times;</button>
+  </div>
+  <ul>
+    {%- for item in site.data.navigation %}
+    <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+    {%- endfor %}
+  </ul>
+</dialog>
+
+<dialog class="overlay overlay--search" id="search" aria-label="Search">
+  <button class="close" type="button" data-close aria-label="Close search">&times;</button>
+  <form action="{{ '/search/' | relative_url }}" role="search">
+    <input type="search" name="s" placeholder="Search Website" aria-label="Search website" required>
+    <button type="submit" aria-label="Search">{% include search-icon.html %}</button>
+  </form>
+</dialog>

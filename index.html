@@ -1,0 +1,109 @@
+---
+layout: default
+title: Home
+permalink: /
+preload_image: hero-sleipnir
+preload_sizes: "(max-aspect-ratio: 3/2) 80vh, 100vw"
+---
+<section class="hero">
+  {% include img.html name="hero-sleipnir" alt="Heerema's crane vessel Sleipnir in a fjord, lifting a platform jacket" sizes=page.preload_sizes class="hero__image" eager=true %}
+  <div class="hero__text">
+    <h1><span class="wipe"><span>E<b>X</b>plainable <b>AI</b> for<br><b>PRE</b>dictive maintenance</span></span></h1>
+    <p><span class="wipe wipe--late"><a class="button" href="{{ '/blog/' | relative_url }}">Learn More {% include chevron.html %}</a></span></p>
+  </div>
+</section>
+
+<section class="section container" data-reveal>
+  <div class="intro">
+    <div class="heading intro__title">
+      <p class="eyebrow">XAIPre</p>
+      <h2>Explainable AI For Predictive Maintenance</h2>
+    </div>
+    <p class="intro__lead">The project XAIPre aimed to develop a predictive maintenance system for the maritime industry using sensor technology and artificial intelligence.</p>
+  </div>
+  <div class="intro__body">
+    <p>The <strong>XAIPre</strong> project (pronounced “Xyper”) aimed at developing <strong>Explainable Predictive Maintenance</strong> (XPdM) algorithms that did not only provide the engineers with a prediction but in addition, with 1) a risk analysis should the maintenance be delayed 2) the criteria or indicators used to make that analysis. By providing more insight into the state of the machine, the engineers were to be empowered and given control over their maintenance process.</p>
+    <p>In practice, this might have looked like this: an engineer would usually maintain the equipment on an offshore location once a week, depending on vessel schedules. Should a vessel schedule suddenly change, the engineer could use the technology to assess the equipment’s current condition. The sensors in the machinery could provide data about key indicators, such as heat or friction, to the algorithm. The algorithm would then provide the engineer with a risk analysis (e.g. maintenance was required before the vessel was scheduled to depart) and the key indicators that influenced this analysis (e.g. a component was heating up faster than was ideal).</p>
+    <p>XAIPre was focused on maintenance in the maritime industry. Maintenance concepts in the maritime industry were based on a fixed maintenance interval with a significant safety margin to minimize incidents. As a consequence, maintenance was always carried out too early making it one of the most inefficient industrial activities and most critical at the same time.</p>
+    <p>The research partners worked together with Heerema Marine Contractors. This cooperation focused on the predictive maintenance of thrusters. After the initial focus in this project on the thrusters, the research could be applied to the whole fleet and other components. This was intended to help Heerema Marine Contractors to improve their maintenance schedules, driving down costs and increasing the sustainability of machines and worker safety.</p>
+    <p>The project team was advised by a user committee, representing Heerema Marine Contractors and different industries with similar components and objectives in predictive maintenance, including ship design (C-Job Naval Architects), steel production (Tata Steel Europe), aircraft engines (Air France-KLM) and automotive (Volkswagen Group and Honda Research Institute Europe), making sure that the technology developed in the project could be applied across multiple industries.</p>
+  </div>
+</section>
+
+<section class="section section--grey">
+  <div class="container partners" data-reveal>
+    {% include img.html name="liacs" alt="Leiden Institute of Advanced Computer Science" %}
+    {% include img.html name="heerema" alt="Heerema Marine Contractors" class="partners__heerema" %}
+    {% include img.html name="hanze" alt="Hanzehogeschool Groningen, University of Applied Sciences" %}
+  </div>
+</section>
+
+<section class="section container what" data-reveal>
+  <div class="collage">
+    {% include img.html name="sleipnir-2" alt="The Sleipnir at sea" sizes="(max-width: 1024px) 60vw, 400px" %}
+    {% include img.html name="sleipnir-thruster-3" alt="Retractable thruster installation in the Sleipnir" sizes="(max-width: 1024px) 60vw, 400px" %}
+  </div>
+  <div>
+    <div class="heading">
+      <p class="eyebrow">What We Do</p>
+      <h2 class="caps">Predictive Maintenance in the Maritime Industry</h2>
+    </div>
+    <p class="what__text">XAIPre was focused on maintenance in the maritime industry. Maintenance concepts in the maritime industry were based on a fixed maintenance interval with a significant safety margin to minimize incidents. As a consequence, maintenance was always carried out too early making it one of the most inefficient industrial activities and most critical at the same time. The XAIPre Explainable Predictive Maintenance project aimed to improve this process significantly. The project consisted of the following work packages:</p>
+    {%- for wp in site.data.work_packages %}
+    <div class="progress">
+      <span class="progress__title" id="wp{{ forloop.index }}">{{ wp.title }}</span><span class="progress__value">{{ wp.percent }}%</span>
+      <div class="progress__bar" role="progressbar" aria-labelledby="wp{{ forloop.index }}" aria-valuenow="{{ wp.percent }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ wp.percent }}%"></span></div>
+    </div>
+    {%- endfor %}
+    <a class="button what__button" href="{{ '/blog/' | relative_url }}">Read More {% include chevron.html %}</a>
+  </div>
+</section>
+
+<section class="section section--grey">
+  <div class="container" data-reveal>
+    <div class="heading heading--center">
+      <p class="eyebrow eyebrow--grey">Team members</p>
+      <h2>Meet Our Team</h2>
+    </div>
+    <div class="carousel carousel--team" data-carousel aria-label="Team members" role="group">
+      <ul class="carousel__track">
+        {%- assign members = site.team | sort: "order" %}
+        {%- for m in members %}
+        <li class="member-tile">
+          <div class="member-tile__photo">{% include img.html name=m.photo alt="" %}</div>
+          <div class="member-tile__info">
+            <h3><a href="{{ m.url | relative_url }}">{{ m.title }}</a></h3>
+            <p>{{ m.role }}</p>
+            {% include social.html member=m %}
+          </div>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" data-reveal>
+    <div class="heading heading--center">
+      <p class="eyebrow eyebrow--dark">Our blog</p>
+      <h2 class="caps">Latest News and Posts</h2>
+    </div>
+    <div class="carousel carousel--blog" data-carousel data-autoplay="5000" aria-label="Latest news" role="group">
+      <ul class="carousel__track">
+        {%- for post in site.posts limit: 6 %}
+        <li class="blog-tile">
+          {%- if post.image_name %}<div class="blog-tile__image">{% include img.html name=post.image_name alt="" sizes="(max-width: 767px) 90vw, (max-width: 1024px) 45vw, 440px" %}</div>{% endif %}
+          <time class="blog-tile__date" datetime="{{ post.date | date_to_xmlschema }}"><b>{{ post.date | date: "%d" }}</b>{{ post.date | date: "%b" }}</time>
+          <div class="blog-tile__body">
+            <p class="blog-tile__author">By : {{ post.author | default: site.author }}</p>
+            <h3 class="caps"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+            <p>{{ post.summary | default: post.content | strip_html | truncatewords: 50, " […]" }}</p>
+            <a class="more" href="{{ post.url | relative_url }}" aria-label="Read more: {{ post.title | escape }}">Read More {% include chevron.html %}</a>
+          </div>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
