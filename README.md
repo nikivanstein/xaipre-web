@@ -20,6 +20,7 @@ bundle exec jekyll serve
 | --- | --- |
 | News | `_posts/YYYY-MM-DD-title.md` |
 | Team members | `_team/name.md` (`order` sets the position) |
+| Publications | `_data/publications.yml` (newest first) |
 | Work package progress | `_data/work_packages.yml` |
 | Menu | `_data/navigation.yml` |
 | External links in the footer | `_data/external_links.yml` |

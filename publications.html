@@ -1,0 +1,24 @@
+---
+title: Publications
+permalink: /publications/
+---
+<div class="container publications">
+  {%- assign years = site.data.publications | group_by: "year" %}
+  {%- for y in years %}
+  <section class="publications__year" data-reveal>
+    <h2>{{ y.name }}</h2>
+    <ul>
+      {%- for p in y.items %}
+      <li class="publication">
+        <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+        <p>{{ p.authors }}</p>
+        <p class="publication__venue">{{ p.venue }}</p>
+        {%- if p.open %}
+        <a class="more" href="{{ p.open }}" aria-label="Free copy: {{ p.title | escape }}">Free Copy {% include chevron.html %}</a>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+</div>

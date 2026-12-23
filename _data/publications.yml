@@ -1,0 +1,63 @@
+# Papers funded by XAIPre (NWO project 19455), newest first.
+# `url` is the published version. `open` is an optional free copy.
+- title: "Optimal Subgroup Discovery at Every Support Threshold"
+  authors: Lincen Yang, Qi Huang, Niki van Stein, Thomas Bäck, Matthijs van Leeuwen, Zhong Li
+  venue: "NeurIPS 2026 (spotlight)"
+  year: 2026
+  url: https://arxiv.org/abs/2611.03053
+- title: "Block-Bench: A Framework for Controllable and Transparent Discrete Optimization Benchmarking"
+  authors: Furong Ye, Frank Neumann, Thomas Bäck, Niki van Stein
+  venue: "Genetic and Evolutionary Computation Conference (GECCO), pp. 68–77"
+  year: 2026
+  url: https://doi.org/10.1145/3795095.3805071
+  open: https://arxiv.org/abs/2604.06973
+- title: "MM-OptBench: A Solver-Grounded Benchmark for Multimodal Optimization Modeling"
+  authors: Zhong Li, Qi Huang, Yuxuan Zhu, Mohammad Mohammadi Amiri, Niki van Stein, Thomas Bäck, Matthijs van Leeuwen, Zaiwen Wen, Lincen Yang
+  venue: "NeurIPS 2026"
+  year: 2026
+  url: https://arxiv.org/abs/2605.12154
+- title: "Gradient Free Multi-Objective Counterfactual Explainability for Multivariate Time Series Classification"
+  authors: Qi Huang, Sofoklis Kitharidis, Furong Ye, Marius Ottolini, Thomas Bäck, Niki van Stein
+  venue: "IEEE International Conference on Big Data, pp. 936–946"
+  year: 2025
+  url: https://doi.org/10.1109/bigdata66926.2025.11400892
+  open: https://hdl.handle.net/1887/4306668
+- title: "Scalable, Explainable and Provably Robust Anomaly Detection with One-Step Flow Matching"
+  authors: Zhong Li, Qi Huang, Yuxuan Zhu, Lincen Yang, Mohammad Mohammadi Amiri, Niki van Stein, Matthijs van Leeuwen
+  venue: "Advances in Neural Information Processing Systems 38 (NeurIPS 2025)"
+  year: 2025
+  url: https://doi.org/10.52202/085713-2936
+  open: https://arxiv.org/abs/2510.18328
+- title: "TX-Gen: Multi-Objective Optimization for Sparse Counterfactual Explanations for Time-Series Classification"
+  authors: Qi Huang, Sofoklis Kitharidis, Thomas Bäck, Niki van Stein
+  venue: "1st International Conference on Explainable AI for Neural and Symbolic Methods (EXPLAINS), pp. 62–74"
+  year: 2024
+  url: https://doi.org/10.5220/0013066400003886
+  open: https://arxiv.org/abs/2409.09461
+- title: "Beyond the Veil of Similarity: Quantifying Semantic Continuity in Explainable AI"
+  authors: Qi Huang, Emanuele Mezzi, Osman Mutlu, Miltiadis Kofinas, Vidya Prasad, Shadnan Azwad Khan, Elena Ranguelova, Niki van Stein
+  venue: "World Conference on Explainable Artificial Intelligence, pp. 308–331"
+  year: 2024
+  url: https://doi.org/10.1007/978-3-031-63787-2_16
+  open: https://arxiv.org/abs/2407.12950
+- title: "Shapelet-Based Model-Agnostic Counterfactual Local Explanations for Time Series Classification"
+  authors: Qi Huang, Wei Chen, Thomas Bäck, Niki van Stein
+  venue: "XAI4Sci workshop at AAAI 2024"
+  year: 2024
+  url: https://arxiv.org/abs/2402.01343
+- title: "Application of Functional Kernel Hypothesis Testing for Channel Selection in Time Series Classification"
+  authors: Qi Huang, Thomas Bäck, Niki van Stein
+  venue: "IEEE Conference on Artificial Intelligence (CAI), pp. 245–247"
+  year: 2023
+  url: https://doi.org/10.1109/cai54212.2023.00111
+  open: https://hdl.handle.net/1887/3762454
+- title: "GSAreport: Easy to Use Global Sensitivity Reporting"
+  authors: Niki van Stein, Elena Raponi
+  venue: "Journal of Open Source Software 7(78), 4721"
+  year: 2022
+  url: https://doi.org/10.21105/joss.04721
+- title: "A Comparison of Global Sensitivity Analysis Methods for Explainable AI With an Application in Genomic Prediction"
+  authors: Niki van Stein, Elena Raponi, Zahra Sadeghi, Niek Bouman, Roeland van Ham, Thomas Bäck
+  venue: "IEEE Access 10, pp. 103364–103381"
+  year: 2022
+  url: https://doi.org/10.1109/access.2022.3210175

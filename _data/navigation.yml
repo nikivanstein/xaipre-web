@@ -1,3 +1,4 @@
 - { title: Home, url: / }
 - { title: News, url: /blog/ }
+- { title: Publications, url: /publications/ }
 - { title: Our Team, url: /our-team/ }
